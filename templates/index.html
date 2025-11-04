@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediksi Penyakit Jantung - Random Forest</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🫀 Prediksi Risiko Penyakit Jantung</h1>
+      <p>Masukkan data kesehatanmu untuk mendapatkan hasil prediksi dari model Random Forest.</p>
+    </header>
+
+    <div class="autofill-buttons">
+      <form method="POST">
+        <button class="btn" name="autofill_healthy">Isi Otomatis (Sehat)</button>
+        <button class="btn danger" name="autofill_sick">Isi Otomatis (Berisiko)</button>
+      </form>
+    </div>
+
+    <form method="POST" class="input-form">
+      {% for col in columns %}
+      <div class="form-group">
+        <label>{{ col }}</label>
+        <input type="number" step="any" name="{{ col }}" value="{{ data[col] if data else '' }}" required>
+      </div>
+      {% endfor %}
+      <button type="submit" class="btn full">Prediksi Sekarang</button>
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+      <h2>Hasil Prediksi:</h2>
+      <p class="pred">{{ prediction }}</p>
+      <p class="advice">💡 {{ advice }}</p>
+    </div>
+    {% endif %}
+
+    <section class="visual">
+      <h2>📊 Visualisasi Evaluasi Model</h2>
+      <div class="btn-group">
+        <button onclick="showImage('target_distribution.png')">Distribusi Target</button>
+        <button onclick="showImage('correlation_heatmap.png')">Correlation Heatmap</button>
+        <button onclick="showImage('feature_importance.png')">Feature Importance</button>
+        <button onclick="showImage('confusion_matrix.png')">Confusion Matrix</button>
+        <button onclick="showImage('roc_curve.png')">ROC Curve</button>
+      </div>
+      <div id="image-container">
+        <img id="graph-img" src="" alt="">
+      </div>
+    </section>
+  </div>
+
+<script>
+function showImage(filename){
+  document.getElementById("graph-img").src = "/static/" + filename;
+}
+</script>
+</body>
+</html>
